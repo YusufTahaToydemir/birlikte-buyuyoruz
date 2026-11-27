@@ -9,7 +9,7 @@ begin
   if bb_level(0) <> 1 or bb_level(179) <> 1 or bb_level(180) <> 2 or bb_level(389) <> 2 or bb_level(390) <> 3 then raise exception 'seviye sınırları'; end if;
   if bb_level(bb_level_start(100)) <> 100 or bb_level(bb_level_start(100) - 1) <> 99 or bb_level(bb_level_start(250)) <> 250 then raise exception 'yüksek seviye'; end if;
   if (bb_level_reward(7)->>'gold')::int <> 55 or (bb_level_reward(10)->>'gold')::int <> 170 or bb_level_reward(10)->>'potion' <> 'potion_big' or bb_level_reward(5)->>'potion' <> 'potion_small' then raise exception 'ödül tablosu'; end if;
-  if bb_word_score('KALEM', 'KALEM') <> 'GGGGG' or bb_word_score('MELEK', 'KALEM') <> 'YBGGY' or bb_word_score('ÇİÇEK', 'ÇİLEK') <> 'GGBGG' then raise exception 'kelime puanı % %', bb_word_score('MELEK', 'KALEM'), bb_word_score('ÇİÇEK', 'ÇİLEK'); end if;
+  if bb_word_score('KALEM', 'KALEM') <> 'GGGGG' or bb_word_score('MELEK', 'KALEM') <> 'YBGGY' or bb_word_score('ÇİÇEK', 'ÇİLEK') <> 'GGBGG' or bb_word_score('YAPRAK', 'TOPRAK') <> 'BBGGGG' or bb_word_score('KELEBEK', 'KELEBEK') <> 'GGGGGGG' then raise exception 'kelime puanı % %', bb_word_score('MELEK', 'KALEM'), bb_word_score('ÇİÇEK', 'ÇİLEK'); end if;
   res := res || E'\neğri · Sv2=180, Sv3=390, Sv100/250 doğru; ödül tablosu; kelime puanı (tekrarlı harf) ✓';
 
   insert into setup_keys (key_hash, label) values (bb_hash('T6-KEY'), 'gametest6');
@@ -90,10 +90,15 @@ begin
   -- Günün Kelimesi: kişi başı 3 tahmin, doğru tahmin ikisine ödül
   r := get_games();
   select * into w from word_games where couple_id = cp;
+  if (r->'word'->>'length')::int <> char_length(w.word) then raise exception 'kelime uzunluğu'; end if;
+  begin perform word_guess(case when char_length(w.word) = 5 then 'ZZZZZZ' else 'ZZZZZ' end); raise exception 'x'; exception when others then if sqlerrm <> 'INVALID_WORD' then raise; end if; end;
+  -- 0023: 30 günde üç uzunluk da çıkar, kelime tekrarlanmaz
+  if (select count(distinct char_length(x.word)) <> 3 or count(distinct x.word) <> 30 from generate_series(1, 30) i, bb_word_game(cp, w.local_date + i) x) then raise exception 'kelime uzunluk/çeşit'; end if;
+  delete from word_games where couple_id = cp and local_date > w.local_date;
   begin perform word_guess('abc'); raise exception 'x'; exception when others then if sqlerrm <> 'INVALID_WORD' then raise; end if; end;
-  r := word_guess(case when w.word = 'ZEBRA' then 'PANDA' else 'ZEBRA' end);
-  r := word_guess(case when w.word = 'ZEBRA' then 'PANDA' else 'ZEBRA' end);
-  r := word_guess(case when w.word = 'ZEBRA' then 'PANDA' else 'ZEBRA' end);
+  r := word_guess(repeat('Z', char_length(w.word)));
+  r := word_guess(repeat('Z', char_length(w.word)));
+  r := word_guess(repeat('Z', char_length(w.word)));
   begin perform word_guess('KALEM'); raise exception 'x'; exception when others then if sqlerrm <> 'NO_GUESSES_LEFT' then raise; end if; end;
   if (r->'word'->>'answer') is not null then raise exception 'cevap sızdı'; end if;
   perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);

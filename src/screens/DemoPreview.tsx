@@ -11,6 +11,7 @@ import { GardenSheet } from './Garden'
 import { PetSheet } from './PetSheet'
 import { CapsuleOpen, Morning } from './Moments'
 import { EventOverlay } from '../game/Events'
+import { Games } from './Games'
 
 const now = new Date()
 const iso = (h = 0) => new Date(now.getTime() + h * 3600000).toISOString()
@@ -55,6 +56,10 @@ const FAKE: Record<string, unknown> = {
     { id: '4', key: 'start', kind: 'START', data: {}, at: iso(-400) }],
     capsules: [{ id: 'cap1', author: 'pa', openAt: iso(-1), createdAt: iso(-2000), open: true, read: false, text: 'Üç ay önce bugünü hayal etmiştik. İyi ki birlikteyiz.' },
       { id: 'cap2', author: 'me', openAt: iso(2000), createdAt: iso(-10), open: false, read: false, text: null }] },
+  get_games: { duels: [], record: { me: 0, partner: 0, draws: 0 }, duelRewardsLeft: 5, together: [], togetherDone: 0, quiz: null, raid: null,
+    notes: { letterSent: false, thanksMe: null, thanksPartner: null, total: 0 }, config: { togetherXP: 40, togetherGold: 25, togetherDamage: 60 },
+    word: { date: today, length: 7, solved: false, finished: false, answer: null, solvedDays: 4, hints: [{ pos: 1, letter: 'K', by: 'pa' }],
+      guesses: [{ by: 'pa', word: 'KARINCA', res: 'GGBBBBG', at: iso(-1) }, { by: 'me', word: 'KAPLICA', res: 'GGBYBBG', at: iso(-1) }] } },
   get_garden: { slots: 4, plots: [{ slot: 0, seed: 'daisy', growth: 1, need: 3, ready: false, grewToday: false, plantedAt: iso(-30) }, { slot: 1, seed: 'tulip', growth: 4, need: 4, ready: true, grewToday: true, plantedAt: iso(-90) },
     { slot: 2, seed: 'lavender', growth: 0, need: 4, ready: false, grewToday: false, plantedAt: iso(-1) }], seeds: { daisy: 1, rose: 2 }, flowers: { daisy: 3 }, waterMe: false, waterPartner: true },
   get_pets: { pets: [PET, PET2], wardrobe: ['scarf', 'bow'], pending: null, bonus: 4, slots: 2, priceMult: 2,
@@ -82,9 +87,9 @@ export function DemoPreview() {
     <GameContext.Provider value={ctx}>
       <div className="mx-auto max-w-[520px] min-h-dvh p-3">
         <div className="flex flex-wrap gap-1 mb-2">
-          {['adventure', 'map', 'book', 'garden', 'pets', 'morning', 'capsule'].map(v => <button key={v} className="pbtn pbtn-dark !min-h-[32px] !px-2 text-[13px]" onClick={() => setView(v)}>{v}</button>)}
+          {['adventure', 'map', 'book', 'garden', 'pets', 'morning', 'capsule', 'games'].map(v => <button key={v} className="pbtn pbtn-dark !min-h-[32px] !px-2 text-[13px]" onClick={() => setView(v)}>{v}</button>)}
         </div>
-        <Adventure />
+        {view === 'games' ? <Games /> : <Adventure />}
         {view === 'map' && <WorldMap onClose={() => setView('adventure')} />}
         {view === 'book' && <Book onClose={() => setView('adventure')} />}
         {view === 'garden' && <GardenSheet onClose={() => setView('adventure')} />}

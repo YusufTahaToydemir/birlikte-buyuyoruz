@@ -170,7 +170,7 @@ const ERROR_TEXT: Record<string, string> = {
   NETWORK: 'Bağlantı yok. İnternetini kontrol et.',
   TOO_MANY_DUELS: 'En fazla 3 açık düello olabilir.',
   DUEL_EXPIRED: 'Bu düellonun süresi doldu.',
-  INVALID_WORD: '5 harfli bir kelime yaz.',
+  INVALID_WORD: 'Kutuları dolduracak kadar harf yaz.',
   NO_GUESSES_LEFT: 'Tahmin hakkın bitti, sıra eşinde.',
   MAX_HELD: 'En fazla 2 tane taşıyabilirsin.',
   SKILL_COOLDOWN: 'Yeteneğin henüz dolmadı.',
@@ -302,7 +302,7 @@ export interface Games {
   duels: Duel[]
   record: { me: number; partner: number; draws: number }
   duelRewardsLeft: number
-  word: { date: string; guesses: WordGuess[]; solved: boolean; finished: boolean; answer: string | null; solvedDays: number; hints: WordHint[] } | null
+  word: { date: string; length: number; guesses: WordGuess[]; solved: boolean; finished: boolean; answer: string | null; solvedDays: number; hints: WordHint[] } | null
   together: Together[]
   togetherDone: number
   quiz: Quiz | null

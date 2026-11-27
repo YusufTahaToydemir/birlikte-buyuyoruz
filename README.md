@@ -20,7 +20,7 @@ Kullanıcı geri bildirimi esas alınır; ilk şartname yalnızca arka plan bilg
 
 - Seviye sınırı yok. Sv L→L+1 = 150 + 30·L XP: Sv 10 ≈ 2 hafta, Sv 50 ≈ 6 ay, Sv 100 ≈ 1,5 yıl. Her seviyede altın, 5'in katlarında sandık + iksir, unvanlar (Çaylak → Ölümsüz), dükkan eşyaları Sv 80'e kadar açılır (6 kademe silah/zırh, 5 başlık, 7 pelerin, 6 evcil hayvan). Ödül her seviye için bir kez verilir.
 - Düello: 5 mini oyun (Balçık Avı, Rün Hafızası, Kritik Vuruş, Kelime Düellosu, Yapboz). Biri oynayıp meydan okur, eşi aynı tohumla aynı oyunu oynar; kazanan +20 XP +30 altın (günde 5 ödül). Antrenman ödülsüz.
-- Günün Kelimesi: ortak Wordle; 6 tahmin, kişi başı 3. Çözülünce ikinize ödül.
+- Günün Kelimesi: ortak Wordle; 6 tahmin, kişi başı 3. Çözülünce ikinize ödül. Kelime her gün rastgele 5, 6 ya da 7 harfli (0023; 5 harf ≈240, 6 harf 267, 7 harf 170 kelime; havuz tükenene kadar aynı kelime tekrar gelmez).
 - Birlikte: haftada 4 gerçek hayat etkinliği; biri "Yaptık!" der, diğeri onaylar → ikinize +40 XP +25 altın, boss'a ortak hasar.
 - Müzik: kodla bestelenen 4 çiptune parça (giriş, köy, savaş, oyun), efektlerden ayrı açılıp kapanır.
 

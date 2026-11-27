@@ -47,6 +47,7 @@ export function Games() {
   const recent = g?.duels.filter(d => d.status === 'DONE').slice(0, 6) ?? []
   const word = g?.word
   const myGuesses = word?.guesses.filter(x => x.by === me.id).length ?? 0
+  const n = word?.length ?? 5
 
   const act = async (fn: () => Promise<GamesState>, good?: (r: GamesState) => void) => {
     setBusy(true)
@@ -89,10 +90,10 @@ export function Games() {
       {/* Günün Kelimesi */}
       {partner && word && (
         <button className="panel w-full p-3 flex items-center gap-3 text-left" onClick={() => { sfx.open(); setWordOpen(true) }}>
-          <div className="grid grid-cols-5 gap-[3px] shrink-0">
-            {Array.from({ length: 10 }, (_, i) => {
-              const row = word.guesses[Math.floor(i / 5)]
-              const r = row?.res[i % 5]
+          <div className="grid gap-[3px] shrink-0" style={{ gridTemplateColumns: `repeat(${n}, 14px)` }}>
+            {Array.from({ length: 2 * n }, (_, i) => {
+              const row = word.guesses[Math.floor(i / n)]
+              const r = row?.res[i % n]
               return <span key={i} className="w-[14px] h-[14px] border-2 border-edge rounded-[2px]" style={{ background: r === 'G' ? '#5bd17c' : r === 'Y' ? '#ffcc3a' : r === 'B' ? '#4a4166' : '#120d22' }} />
             })}
           </div>
@@ -356,6 +357,7 @@ function PlayOverlay({ play, me, partner, onClose, onSubmit }: { play: Play; me:
 const KEYS = ['ERTYUIOPĞÜ', 'ASDFGHJKLŞİ', 'ZCVBNMÖÇ']
 function WordBoard({ g, me, partner, busy, onGuess, onHint }: { g: GamesState; me: Hero; partner: Hero; busy: boolean; onGuess: (w: string) => Promise<void>; onHint: () => Promise<void> }) {
   const w = g.word!
+  const n = w.length ?? 5 // shortcut: 0023 uygulanmamış sunucu length göndermez, migration sonrası silinebilir
   const { game } = useGame()
   const hints = w.hints ?? []
   const hintAt = (i: number) => hints.find(h => h.pos === i + 1)?.letter
@@ -372,13 +374,13 @@ function WordBoard({ g, me, partner, busy, onGuess, onHint }: { g: GamesState; m
     })
     return m
   }, [w.guesses])
-  const add = useCallback((ch: string) => { if (canType) { sfx.key(); setCur(c => (c.length < 5 ? c + ch : c)) } }, [canType])
+  const add = useCallback((ch: string) => { if (canType) { sfx.key(); setCur(c => (c.length < n ? c + ch : c)) } }, [canType, n])
   const back = useCallback(() => { sfx.key(); setCur(c => c.slice(0, -1)) }, [])
   const submit = useCallback(async () => {
-    if (cur.length !== 5 || !canType) { sfx.error(); return }
+    if (cur.length !== n || !canType) { sfx.error(); return }
     const word = cur; setCur('')
     await onGuess(word)
-  }, [cur, canType, onGuess])
+  }, [cur, canType, n, onGuess])
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (e.key === 'Enter') { void submit(); return }
@@ -403,7 +405,7 @@ function WordBoard({ g, me, partner, busy, onGuess, onHint }: { g: GamesState; m
       {hints.length > 0 && (
         <div className="flex items-center justify-center gap-1.5 font-pixel">
           <Icon name="lamp" size={16} />
-          {Array.from({ length: 5 }, (_, i) => <span key={i} className={`w-8 h-8 grid place-items-center border-2 rounded-[3px] text-xl ${hintAt(i) ? 'border-gold text-gold' : 'border-panel2 text-ink2'}`}>{hintAt(i) ?? '·'}</span>)}
+          {Array.from({ length: n }, (_, i) => <span key={i} className={`w-8 h-8 grid place-items-center border-2 rounded-[3px] text-xl ${hintAt(i) ? 'border-gold text-gold' : 'border-panel2 text-ink2'}`}>{hintAt(i) ?? '·'}</span>)}
         </div>
       )}
       <div className="space-y-1.5">
@@ -414,11 +416,11 @@ function WordBoard({ g, me, partner, busy, onGuess, onHint }: { g: GamesState; m
           return (
             <div key={row} className="flex items-center gap-1.5">
               <span className="w-6 shrink-0">{who && <Portrait cls={who.class} look={who.look} gear={who.equipped} size={24} />}</span>
-              <div className="grid grid-cols-5 gap-1.5 flex-1">
-                {Array.from({ length: 5 }, (_, i) => {
+              <div className="grid gap-1.5 flex-1" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+                {Array.from({ length: n }, (_, i) => {
                   const ch = gs ? [...gs.word][i] : isCur ? [...cur][i] : ''
                   return (
-                    <div key={i} className={`aspect-square border-[3px] rounded-[4px] grid place-items-center font-pixel text-3xl ${gs ? 'tile-flip border-edge' : ch ? 'border-gold pop' : 'border-panel2'}`}
+                    <div key={i} className={`aspect-square border-[3px] rounded-[4px] grid place-items-center font-pixel ${n > 5 ? 'text-2xl' : 'text-3xl'} ${gs ? 'tile-flip border-edge' : ch ? 'border-gold pop' : 'border-panel2'}`}
                       style={{ background: color(gs?.res[i]), animationDelay: gs ? `${i * 90}ms` : undefined }}>{ch}</div>
                   )
                 })}
@@ -438,7 +440,7 @@ function WordBoard({ g, me, partner, busy, onGuess, onHint }: { g: GamesState; m
         <div className="space-y-1.5 select-none">
           {KEYS.map((row, ri) => (
             <div key={ri} className="flex justify-center gap-1">
-              {ri === 2 && <button className="pbtn pbtn-green !min-h-[48px] !px-2 text-[15px]" disabled={cur.length !== 5 || busy} onClick={() => void submit()} aria-label="Gönder">✓</button>}
+              {ri === 2 && <button className="pbtn pbtn-green !min-h-[48px] !px-2 text-[15px]" disabled={cur.length !== n || busy} onClick={() => void submit()} aria-label="Gönder">✓</button>}
               {[...row].map(ch => (
                 <button key={ch} onClick={() => add(ch)} className="flex-1 max-w-[36px] h-[48px] rounded-[4px] border-2 border-edge font-pixel text-xl"
                   style={{ background: letterState[ch] ? color(letterState[ch]) : '#4a3f72', boxShadow: 'inset 0 -3px 0 rgba(0,0,0,.3)' }}>{ch}</button>

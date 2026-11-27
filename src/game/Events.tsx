@@ -215,12 +215,12 @@ export function EventOverlay() {
       break
     }
     case 'WORD_SOLVED':
-      art = <div className="flex gap-1">{[...String(d.word)].map((c, i) => <span key={i} className="w-12 h-12 grid place-items-center border-[3px] border-edge rounded-[4px] bg-[#4cbf6a] font-pixel text-3xl tile-flip" style={{ animationDelay: `${i * 90}ms` }}>{c}</span>)}</div>
+      art = <div className="flex gap-1">{[...String(d.word)].map((c, i) => <span key={i} className="w-11 h-11 grid place-items-center border-[3px] border-edge rounded-[4px] bg-[#4cbf6a] font-pixel text-3xl tile-flip" style={{ animationDelay: `${i * 90}ms` }}>{c}</span>)}</div>
       title = 'ÇÖZÜLDÜ!'; color = '#5bd17c'
       sub = <span className="flex flex-col items-center gap-1"><span className="text-ink">{cur.from} kelimeyi buldu ({d.tries}. tahmin)</span>{reward(d.xp, d.gold)}</span>
       break
     case 'WORD_FAILED':
-      art = <div className="flex gap-1">{[...String(d.word)].map((c, i) => <span key={i} className="w-12 h-12 grid place-items-center border-[3px] border-edge rounded-[4px] bg-[#3e3658] font-pixel text-3xl">{c}</span>)}</div>
+      art = <div className="flex gap-1">{[...String(d.word)].map((c, i) => <span key={i} className="w-11 h-11 grid place-items-center border-[3px] border-edge rounded-[4px] bg-[#3e3658] font-pixel text-3xl">{c}</span>)}</div>
       title = 'Olmadı…'; color = '#ff4d6d'; rays = false
       sub = <span className="text-ink">Yarın yeni kelime!</span>
       break
