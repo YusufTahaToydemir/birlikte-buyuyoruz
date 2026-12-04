@@ -1,7 +1,7 @@
 -- 0024: Bayılan kahraman artık canının yarısıyla değil, azami canının %10'uyla kalkar (en az 1). Kullanıcı isteği, 4 Aralık 2026.
 -- Sorun: hiç görev yapmayan kahraman bayılıp yarı canla dönünce, görev yapıp hiç bayılmayan eşinden daha çok canla kalabiliyordu.
 -- Altın kaybı (%10) aynı; boş günler sürdükçe her gece yeniden bayılır ve altın kaybeder. Mevcut canlara dokunulmaz.
--- bb_close_day 0015'tekiyle aynı; tek fark bayılma satırı. Test: supabase/tests/game_v2.sql
+-- bb_close_day 0015'tekiyle aynı; tek fark bayılma satırı. Test: supabase/tests/bayilma.sql
 
 create or replace function bb_close_day(p_user uuid, p_date date) returns void
 language plpgsql security definer set search_path = public as $$
