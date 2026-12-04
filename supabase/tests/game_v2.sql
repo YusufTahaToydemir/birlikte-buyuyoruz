@@ -76,12 +76,12 @@ begin
   if (select hp from heroes where user_id = b) <> 100 then raise exception 'izin'; end if;
   res := res || E'\nizin · hasar yok ✓';
 
-  -- Bayılma: can 10, kaçırma -> 0 altında -> yarı can, %10 altın kaybı
+  -- Bayılma: can 10, kaçırma -> 0 altında -> azami canın %10u (0024), %10 altın kaybı
   update hero_days set closed = false, izin = false where user_id = b and local_date = v_today;
   update heroes set hp = 10, gold = 200 where user_id = b;
   perform bb_close_day(b, v_today);
-  if (select hp from heroes where user_id = b) <> 50 or (select gold from heroes where user_id = b) <> 180 then raise exception 'bayılma'; end if;
-  res := res || E'\nbayılma · can yarıya, 200 -> 180 altın ✓';
+  if (select hp from heroes where user_id = b) <> bb_user_max_hp(b) / 10 or (select gold from heroes where user_id = b) <> 180 then raise exception 'bayılma'; end if;
+  res := res || E'\nbayılma · azami canın %10u, 200 -> 180 altın ✓';
 
   -- Ortak: alkış, altın gönder
   r := social_action('CHEER', 0);

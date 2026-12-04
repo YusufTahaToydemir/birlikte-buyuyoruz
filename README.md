@@ -12,7 +12,7 @@ Kullanıcı geri bildirimi esas alınır; ilk şartname yalnızca arka plan bilg
 - Görevleri oyuncu belirlemez; oyun verir. Görev = tek dokunuş (yaptım / geri al), ek ekran yok.
 - 6 zorluk: Çırak, Acemi, Yiğit, Kahraman, Efsane, Destansı. Zorluk arttıkça görev sayısı/hedefi ve ödül çarpanı artar (1 / 1.1 / 1.35 / 1.7 / 2.1 / 2.6, her basamak ≈ ×1.4; Destansı'da eksiksiz → Sv 100 ≈ 217 gün). Kaçan görev başına can 2 / 2.25 / 2.5 / 2.5 / 2.75 / 3 (boş gün en fazla ≈ −51). Canavarda eşit katkı: her kahramanın tam günü ≈ 300 hasar, canavar kişi başı 1260 can (0015). Beslenme ve düzen görevleri 3. zorluktan sonra açılır; Duha/teheccüd Efsane'den, kaza namazı (2 vakit) Destansı'da; İngilizce kelime 2/5/10/15/20/30 (0016); spor Kahraman'dan tempolu, Efsane/Destansı'da kadın 50/60, erkek 60/75 dk; sürpriz görevler zorlukla büyür.
 - 4 sınıf: Savaşçı (Beden), Büyücü (Zekâ), Şifacı (Ruh, her gün bedava şifa), Okçu (Düzen ve sürpriz görevler). Sınıf alanında %10 bonus.
-- Can sistemi: gün sonunda kaçan her görev can götürür, izinli günde hasar yok; can biterse bayılma (canın yarısıyla döner, altının %10'u gider). Can yalnızca eksiksiz biten günün kapanışında yenilenir (+10, Mutfak ile +2/seviye); uykuda can gelmez (0019).
+- Can sistemi: gün sonunda kaçan her görev can götürür, izinli günde hasar yok; can biterse bayılma (azami canın %10'uyla döner, altının %10'u gider; 0024). Can yalnızca eksiksiz biten günün kapanışında yenilenir (+10, Mutfak ile +2/seviye); uykuda can gelmez (0019).
 - Ortak mekanikler: haftalık ortak boss (iki kişinin görevleri vurur), ikiniz de günü tamamlarsanız kombo, alkış (+XP), iyileştirme, altın hediyesi, haftalık XP yarışı (önde olana taç).
 - Biletler seyrek (en hızlı 2 haftada 1): 4 bilet parçası = 1 bilet. Parça: boss yenilince ikinize 1, haftada yeterince tam gün yapana 1. Bilet partnerin onayıyla kullanılır.
 
@@ -20,7 +20,7 @@ Kullanıcı geri bildirimi esas alınır; ilk şartname yalnızca arka plan bilg
 
 - Seviye sınırı yok. Sv L→L+1 = 150 + 30·L XP: Sv 10 ≈ 2 hafta, Sv 50 ≈ 6 ay, Sv 100 ≈ 1,5 yıl. Her seviyede altın, 5'in katlarında sandık + iksir, unvanlar (Çaylak → Ölümsüz), dükkan eşyaları Sv 80'e kadar açılır (6 kademe silah/zırh, 5 başlık, 7 pelerin, 6 evcil hayvan). Ödül her seviye için bir kez verilir.
 - Düello: 5 mini oyun (Balçık Avı, Rün Hafızası, Kritik Vuruş, Kelime Düellosu, Yapboz). Biri oynayıp meydan okur, eşi aynı tohumla aynı oyunu oynar; kazanan +20 XP +30 altın (günde 5 ödül). Antrenman ödülsüz.
-- Günün Kelimesi: ortak Wordle; 6 tahmin, kişi başı 3. Çözülünce ikinize ödül. Kelime her gün rastgele 5, 6 ya da 7 harfli (0023; 5 harf ≈240, 6 harf 267, 7 harf 170 kelime; havuz tükenene kadar aynı kelime tekrar gelmez).
+- Günün Kelimesi: ortak Wordle; 6 tahmin, kişi başı 3. Çözülünce ikinize ödül. Kelime her gün rastgele 5, 6 ya da 7 harfli (0023; 5 harf 223, 6 harf 267, 7 harf 170 kelime; havuz tükenene kadar aynı kelime tekrar gelmez).
 - Birlikte: haftada 4 gerçek hayat etkinliği; biri "Yaptık!" der, diğeri onaylar → ikinize +40 XP +25 altın, boss'a ortak hasar.
 - Müzik: kodla bestelenen 4 çiptune parça (giriş, köy, savaş, oyun), efektlerden ayrı açılıp kapanır.
 
