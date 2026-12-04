@@ -66,6 +66,9 @@ const FAKE: Record<string, unknown> = {
     cfg: { species: { cat: { name: "Kedi", price: 400 }, dog: { name: "Köpek", price: 400 }, bunny: { name: "Tavşan", price: 500 }, fox: { name: "Tilki", price: 700 }, owl: { name: "Baykuş", price: 900 }, dragon: { name: "Ejder", price: 2400 }, phoenix: { name: "Anka", price: 4000 } }, stages: [0, 120, 450, 1100, 2500], bonus: [1, 2, 3, 4, 6], cap: 15, baseSlots: 2, maxSlots: 4, priceMult: [1, 2, 3.5, 6], patLove: 3, patBoth: 2 }, log: [{ amount: 6, reason: 'EXPLORE', pet: 'p1', at: iso(-1) }] },
 }
 
+const MISSED = { id: 'missed' + Math.random(), kind: 'PET_MISSED', from: null, at: iso(), data: { name: 'Pamuk', species: 'cat', color: 'c0', stage: 2, outfit: {},
+  text: 'Günlerdir kapının önünde seni bekledim... Ne seven oldu, ne benimle oynayan. Neden beni unuttun? Beni burada yapayalnız bıraktın. Bir daha bu kadar uzun gitme, olur mu?' } }
+
 let installed = false
 function install() {
   if (installed) return
@@ -87,7 +90,7 @@ export function DemoPreview() {
     <GameContext.Provider value={ctx}>
       <div className="mx-auto max-w-[520px] min-h-dvh p-3">
         <div className="flex flex-wrap gap-1 mb-2">
-          {['adventure', 'map', 'book', 'garden', 'pets', 'morning', 'capsule', 'games'].map(v => <button key={v} className="pbtn pbtn-dark !min-h-[32px] !px-2 text-[13px]" onClick={() => setView(v)}>{v}</button>)}
+          {['adventure', 'map', 'book', 'garden', 'pets', 'morning', 'capsule', 'games', 'missed'].map(v => <button key={v} className="pbtn pbtn-dark !min-h-[32px] !px-2 text-[13px]" onClick={() => { setView(v); if (v === 'missed') setGame(g => ({ ...g, events: [...g.events, MISSED] })) }}>{v}</button>)}
         </div>
         {view === 'games' ? <Games /> : <Adventure />}
         {view === 'map' && <WorldMap onClose={() => setView('adventure')} />}

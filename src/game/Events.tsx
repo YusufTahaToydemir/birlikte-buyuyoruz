@@ -40,7 +40,9 @@ export function EventOverlay() {
     if (fresh.length === 0) return
     fresh.forEach(e => seen.current.add(e.id))
     fresh.filter(e => QUIET.has(e.kind)).forEach(e => { sfx.key(); toast(quietText(e)) })
-    setQueue(q => [...q, ...fresh.filter(e => !QUIET.has(e.kind))])
+    const loud = fresh.filter(e => !QUIET.has(e.kind))
+    // dostun sitemi her şeyden önce gelir
+    setQueue(q => [...loud.filter(e => e.kind === 'PET_MISSED'), ...q, ...loud.filter(e => e.kind !== 'PET_MISSED')])
     void markEventsSeen(fresh.map(e => e.id)).catch(() => { /* bir sonraki yüklemede tekrar denenir */ })
   }, [game.events])
 
@@ -83,6 +85,7 @@ export function EventOverlay() {
       case 'SUDOKU_START': sfx.roar(); fx.shake(); break
       case 'REGION': sfx.victory(); fx.flash('rgba(255,255,255,.5)'); fx.confetti(120); navigator.vibrate?.([30, 30, 80]); music.preview(Number(cur.data.region)); break
       case 'FORK_RESULT': if (cur.data.agreed) { sfx.victory(); fx.confetti(70) } else { sfx.dice(); window.setTimeout(() => sfx.good(), 900) } break
+      case 'PET_MISSED': sfx.undo(); break
       case 'PET_BACK': sfx.levelUp(); fx.sparkle(mid.x, mid.y, 12, '#b98aff', 70); break
       case 'SUDOKU_DONE': if (cur.data.result === 'WIN') { sfx.victory(); fx.confetti(80) } else if (cur.data.result === 'LOSE') sfx.hurt(); else sfx.cheer(); break
       default: sfx.click()
@@ -401,6 +404,12 @@ export function EventOverlay() {
       action = <button className="pbtn pbtn-gold flex-1" onClick={toPets}><Icon name="pet" size={20} />Yuva</button>
       break
     }
+    case 'PET_MISSED':
+      art = <span className="popin"><PetView look={petLook(Number(d.stage ?? 0))} scale={5} /></span>
+      title = String(d.title ?? 'Neredeydin?'); color = '#9fb4ff'; rays = false
+      sub = <span className="flex flex-col items-center gap-2"><span className="text-ink text-[17px] leading-snug">{String(d.text ?? '')}</span><span className="text-ink2 text-[16px]">— {String(d.name ?? spName)}</span></span>
+      action = <button className="pbtn pbtn-gold flex-1" onClick={toPets}><Icon name="heart" size={20} />Özür dilerim</button>
+      break
     default:
       art = <Icon name="sparkle" size={90} />; title = cur.kind
   }
